@@ -18,7 +18,7 @@ args:
   policyStatusMaxConcurrency: null
   rootPolicyMaxConcurrency: null
   replicatedPolicyMaxConcurrency: null
-  disablePlacementRule: false
+  disablePlacementRule: true
   templateFunctionDenylist: []
 
 # Controller environment variables
