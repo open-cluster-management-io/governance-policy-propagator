@@ -62,7 +62,10 @@ function validate_diff() {
 
 echo "=== Lint Helm chart"
 
-helm_args=("--set" "args.enableWebhooks=true")
+helm_args=(
+  "--set" "args.enableWebhooks=true"
+  "--set" "args.disablePlacementRule=false"
+)
 
 validate_cmd "Helm chart linting" helm lint "${helm_args[@]}" "${CHART_DIR}"
 validate_silent "Helm template validation" helm template test "${helm_args[@]}" "${CHART_DIR}" -n "${NAMESPACE}"
