@@ -33,8 +33,10 @@ func policyStatusPredicate() predicate.Funcs {
 			// If there was an update and the generation is the same, the status must have changed.
 			return oldPolicy.Generation == updatedPolicy.Generation
 		},
-		// Deletions are handled by the main policy controller.
-		DeleteFunc: func(_ event.DeleteEvent) bool { return false },
+		// The main controller handles root Policy deletes. This controller handles replicated deletes.
+		DeleteFunc: func(e event.DeleteEvent) bool {
+			return e.Object.GetLabels()[common.RootPolicyLabel] != ""
+		},
 	}
 }
 
